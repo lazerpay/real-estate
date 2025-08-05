@@ -14,7 +14,7 @@ export const mockQuery = {
         vacant: 2
       },
       monthlyRevenue: 28800,
-      lastPaymentDate: new Date('2024-01-15'),
+      lastPaymentDate: '2024-01-15T00:00:00.000Z',
       manager: {
         id: 1,
         name: "Sarah Johnson",
@@ -42,7 +42,7 @@ export const mockQuery = {
         vacant: 4
       },
       monthlyRevenue: 18000,
-      lastPaymentDate: new Date('2024-01-12'),
+      lastPaymentDate: '2024-01-12T00:00:00.000Z',
       manager: {
         id: 3,
         name: "David Wilson",
@@ -70,7 +70,7 @@ export const mockQuery = {
         vacant: 6
       },
       monthlyRevenue: 43200,
-      lastPaymentDate: new Date('2024-01-10'),
+      lastPaymentDate: '2024-01-10T00:00:00.000Z',
       manager: {
         id: 5,
         name: "Emily Davis",
@@ -126,7 +126,7 @@ export const mockQuery = {
         vacant: 3
       },
       monthlyRevenue: 22500,
-      lastPaymentDate: new Date('2024-01-08'),
+      lastPaymentDate: '2024-01-08T00:00:00.000Z',
       manager: {
         id: 9,
         name: "Anna Thompson",
@@ -154,7 +154,7 @@ export const mockQuery = {
         vacant: 2
       },
       monthlyRevenue: 45000,
-      lastPaymentDate: new Date('2024-01-14'),
+      lastPaymentDate: '2024-01-14T00:00:00.000Z',
       manager: {
         id: 11,
         name: "Carlos Martinez",

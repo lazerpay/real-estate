@@ -37,7 +37,7 @@ export interface Activity {
   type: ActivityType;
   description: string;
   amount?: number;
-  timestamp: Date;
+  timestamp: string;
   user: {
     name: string;
     avatar: string | null;
@@ -53,7 +53,7 @@ export interface Tenant {
 export interface Payment {
   id: number;
   invoiceId: string;
-  dueDate: Date;
+  dueDate: string;
   tenant: Tenant;
   amount: number;
   status: PaymentStatus;
@@ -63,7 +63,7 @@ export interface Notification {
   id: number;
   title: string;
   message: string;
-  timestamp: Date;
+  timestamp: string;
   read: boolean;
 }
 
@@ -106,7 +106,7 @@ export interface Property {
     vacant: number;
   };
   monthlyRevenue: number;
-  lastPaymentDate: Date | null;
+  lastPaymentDate: string | null;
   manager: PropertyContact;
   owner: PropertyContact;
   status: PropertyStatus;

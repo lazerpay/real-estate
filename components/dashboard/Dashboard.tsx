@@ -31,7 +31,9 @@ const DashboardLayout = styled(Layout)`
   background: #F9FAFB;
 `;
 
-const DashboardContent = styled(Content)<{ sidebarWidth: number; topBarHeight: number }>`
+const DashboardContent = styled(Content, {
+  shouldForwardProp: (prop) => !['sidebarWidth', 'topBarHeight'].includes(prop),
+})<{ sidebarWidth: number; topBarHeight: number }>`
   margin-left: ${props => props.sidebarWidth}px;
   margin-top: ${props => props.topBarHeight}px;
   padding: 24px;

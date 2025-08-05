@@ -49,7 +49,9 @@ const EmptyContainer = styled.div`
   padding: 40px 20px;
 `;
 
-const NotificationItem = styled(List.Item)<{ isRead: boolean }>`
+const NotificationItem = styled(List.Item, {
+  shouldForwardProp: (prop) => prop !== 'isRead',
+})<{ isRead: boolean }>`
   padding: 12px 20px !important;
   border-bottom: 1px solid #F3F4F6 !important;
   background-color: ${props => props.isRead ? 'transparent' : '#F8FAFC'} !important;
@@ -68,7 +70,9 @@ const NotificationHeader = styled.div`
   margin-bottom: 4px;
 `;
 
-const NotificationTitle = styled(Text)<{ isRead: boolean }>`
+const NotificationTitle = styled(Text, {
+  shouldForwardProp: (prop) => prop !== 'isRead',
+})<{ isRead: boolean }>`
   font-weight: ${props => props.isRead ? 400 : 600} !important;
   color: #111827 !important;
   font-size: 14px !important;
@@ -175,7 +179,7 @@ const NotificationDropdown: React.FC = () => {
 
   return (
     <Dropdown
-      dropdownRender={() => dropdownContent}
+      popupRender={() => dropdownContent}
       trigger={['click']}
       placement="bottomRight"
       arrow={{ pointAtCenter: true }}

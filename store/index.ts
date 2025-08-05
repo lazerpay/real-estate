@@ -33,7 +33,7 @@ const notificationsSlice = createSlice({
         id: Date.now(),
         title: action.payload.title,
         message: action.payload.message,
-        timestamp: new Date(),
+        timestamp: new Date().toISOString(),
         read: false
       };
       state.items.unshift(newNotification);
@@ -119,7 +119,7 @@ const propertiesSlice = createSlice({
 // Helper function to filter properties
 const filterProperties = (properties: Property[], filters: PropertyFilters): Property[] => {
   let filteredProperties = [...properties];
-  
+
   // Search filter
   if (filters.search) {
     const searchTerm = filters.search.toLowerCase();
@@ -128,21 +128,21 @@ const filterProperties = (properties: Property[], filters: PropertyFilters): Pro
       property.address.toLowerCase().includes(searchTerm)
     );
   }
-  
+
   // Status filter
   if (filters.status !== 'all') {
     filteredProperties = filteredProperties.filter(property =>
       property.status === filters.status
     );
   }
-  
+
   // City filter
   if (filters.city !== 'all') {
     filteredProperties = filteredProperties.filter(property =>
       property.city === filters.city
     );
   }
-  
+
   // Unit count filter
   if (filters.unitCount !== 'any') {
     filteredProperties = filteredProperties.filter(property => {
@@ -159,7 +159,7 @@ const filterProperties = (properties: Property[], filters: PropertyFilters): Pro
       }
     });
   }
-  
+
   // Vacancy filter
   if (filters.vacancy !== 'any') {
     filteredProperties = filteredProperties.filter(property => {
@@ -176,7 +176,7 @@ const filterProperties = (properties: Property[], filters: PropertyFilters): Pro
       }
     });
   }
-  
+
   // Price range filter
   if (filters.priceRange !== 'any') {
     filteredProperties = filteredProperties.filter(property => {
@@ -195,14 +195,14 @@ const filterProperties = (properties: Property[], filters: PropertyFilters): Pro
       }
     });
   }
-  
+
   // Tags filter
   if (filters.tags && filters.tags.length > 0) {
     filteredProperties = filteredProperties.filter(property =>
       filters.tags.some(tag => property.tags.includes(tag))
     );
   }
-  
+
   return filteredProperties;
 };
 
@@ -255,7 +255,7 @@ export const dashboardApi = createApi({
             propertiesMockQuery.properties[propertyIndex].status = 'archived' as any;
           }
         });
-        
+
         console.log('Archiving properties:', propertyIds);
         return { data: { success: true, archivedCount: propertyIds.length } };
       },
@@ -280,7 +280,7 @@ export const dashboardApi = createApi({
       queryFn: (propertyData: any) => {
         // Import here to avoid circular dependency
         const { mockContacts } = require('../data/addPropertyMockData');
-        
+
         // In a real app, this would make an API call to create the property
         const newProperty = {
           ...propertyData,
@@ -289,10 +289,10 @@ export const dashboardApi = createApi({
           manager: mockContacts.find((c: any) => c.id === propertyData.managerId && c.role === 'Property Manager'),
           owner: mockContacts.find((c: any) => c.id === propertyData.ownerId && c.role === 'Property Owner')
         };
-        
+
         // Add to mock data (in a real app, this would be handled by the backend)
         propertiesMockQuery.properties.push(newProperty);
-        
+
         console.log('Creating property:', newProperty);
         return { data: newProperty };
       },
@@ -302,7 +302,7 @@ export const dashboardApi = createApi({
       queryFn: ({ id, ...propertyData }: any) => {
         // Import here to avoid circular dependency
         const { mockContacts } = require('../data/addPropertyMockData');
-        
+
         // Find and update the property in mock data
         const propertyIndex = propertiesMockQuery.properties.findIndex(p => p.id === id);
         if (propertyIndex !== -1) {
@@ -312,12 +312,12 @@ export const dashboardApi = createApi({
             manager: mockContacts.find((c: any) => c.id === propertyData.managerId && c.role === 'Property Manager'),
             owner: mockContacts.find((c: any) => c.id === propertyData.ownerId && c.role === 'Property Owner')
           };
-          
+
           propertiesMockQuery.properties[propertyIndex] = updatedProperty;
           console.log('Updating property:', updatedProperty);
           return { data: updatedProperty };
         }
-        
+
         throw new Error('Property not found');
       },
       invalidatesTags: ['Properties']
@@ -345,24 +345,35 @@ export const store = configureStore({
     properties: propertiesSlice.reducer,
     [dashboardApi.reducerPath]: dashboardApi.reducer
   },
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(dashboardApi.middleware)
+  middleware: (getDefaultMiddleware) => {
+    return getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: [dashboardApi.util.getRunningQueriesThunk.toString()],
+        ignoredActionsPaths: ['meta.arg', 'payload.timestamp'],
+        ignoredPaths: [
+          'notifications.items',
+          'dashboardApi.queries',
+          'dashboardApi.mutations'
+        ],
+      },
+    }).concat(dashboardApi.middleware);
+  }
 });
 
 export const { markAsRead, markAllAsRead, addNotification } = notificationsSlice.actions;
 export const { markPaymentAsPaid } = paymentsSlice.actions;
-export const { 
-  setViewMode, 
-  setFilters, 
-  setSelectedProperties, 
-  togglePropertySelection, 
-  selectAllProperties, 
+export const {
+  setViewMode,
+  setFilters,
+  setSelectedProperties,
+  togglePropertySelection,
+  selectAllProperties,
   clearPropertySelection,
   openAddPropertyModal,
   closeAddPropertyModal,
   setAddPropertyLoading
 } = propertiesSlice.actions;
-export const { 
+export const {
   useGetKPIDataQuery,
   useGetRevenueChartQuery,
   useGetActivitiesQuery,

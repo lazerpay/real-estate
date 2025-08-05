@@ -16,14 +16,14 @@ export const mockStore = {
         id: 1,
         title: "New payment received",
         message: "Payment of $1,200 received from John Doe",
-        timestamp: new Date('2024-01-15T10:30:00'),
+        timestamp: '2024-01-15T10:30:00.000Z',
         read: false
       },
       {
         id: 2, 
         title: "Maintenance request",
         message: "Tenant reported plumbing issue in Unit 4B",
-        timestamp: new Date('2024-01-15T09:15:00'),
+        timestamp: '2024-01-15T09:15:00.000Z',
         read: false
       }
     ]
@@ -74,7 +74,7 @@ export const mockQuery = {
       type: ActivityType.PAYMENT_RECEIVED,
       description: "Payment received from John Smith",
       amount: 1200,
-      timestamp: new Date('2024-01-15T14:30:00'),
+      timestamp: '2024-01-15T14:30:00.000Z',
       user: {
         name: "John Smith",
         avatar: "https://i.pravatar.cc/150?img=1"
@@ -84,7 +84,7 @@ export const mockQuery = {
       id: 2,
       type: ActivityType.TENANT_ADDED,
       description: "New tenant added to Unit 3A",
-      timestamp: new Date('2024-01-15T11:45:00'),
+      timestamp: '2024-01-15T11:45:00.000Z',
       user: {
         name: "Emily Davis",
         avatar: "https://i.pravatar.cc/150?img=2"
@@ -94,7 +94,7 @@ export const mockQuery = {
       id: 3,
       type: ActivityType.INVOICE_SENT,
       description: "Monthly invoice sent to all tenants",
-      timestamp: new Date('2024-01-15T09:00:00'),
+      timestamp: '2024-01-15T09:00:00.000Z',
       user: {
         name: "System",
         avatar: null
@@ -104,7 +104,7 @@ export const mockQuery = {
       id: 4,
       type: ActivityType.MAINTENANCE_SCHEDULED,
       description: "HVAC maintenance scheduled for Building A",
-      timestamp: new Date('2024-01-14T16:20:00'),
+      timestamp: '2024-01-14T16:20:00.000Z',
       user: {
         name: "Mike Wilson",
         avatar: "https://i.pravatar.cc/150?img=3"
@@ -115,7 +115,7 @@ export const mockQuery = {
     {
       id: 1,
       invoiceId: "INV-2024-001",
-      dueDate: new Date('2024-01-20'),
+      dueDate: '2024-01-20T00:00:00.000Z',
       tenant: {
         name: "John Smith",
         avatar: "https://i.pravatar.cc/150?img=1",
@@ -127,7 +127,7 @@ export const mockQuery = {
     {
       id: 2,
       invoiceId: "INV-2024-002", 
-      dueDate: new Date('2024-01-18'),
+      dueDate: '2024-01-18T00:00:00.000Z',
       tenant: {
         name: "Emily Davis",
         avatar: "https://i.pravatar.cc/150?img=2",
@@ -139,7 +139,7 @@ export const mockQuery = {
     {
       id: 3,
       invoiceId: "INV-2024-003",
-      dueDate: new Date('2024-01-25'),
+      dueDate: '2024-01-25T00:00:00.000Z',
       tenant: {
         name: "Michael Brown",
         avatar: "https://i.pravatar.cc/150?img=4",
@@ -151,7 +151,7 @@ export const mockQuery = {
     {
       id: 4,
       invoiceId: "INV-2024-004",
-      dueDate: new Date('2024-01-22'),
+      dueDate: '2024-01-22T00:00:00.000Z',
       tenant: {
         name: "Sarah Wilson",
         avatar: "https://i.pravatar.cc/150?img=6",
@@ -163,7 +163,7 @@ export const mockQuery = {
     {
       id: 5,
       invoiceId: "INV-2024-005",
-      dueDate: new Date('2024-01-15'),
+      dueDate: '2024-01-15T00:00:00.000Z',
       tenant: {
         name: "David Lee",
         avatar: "https://i.pravatar.cc/150?img=7",

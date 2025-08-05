@@ -9,7 +9,9 @@ import type { RootState } from '../../store';
 const { Header } = Layout;
 const { Text } = Typography;
 
-const StyledHeader = styled(Header)<{ sidebarWidth: number }>`
+const StyledHeader = styled(Header, {
+  shouldForwardProp: (prop) => prop !== 'sidebarWidth',
+})<{ sidebarWidth: number }>`
   position: fixed;
   top: 0;
   right: 0;
